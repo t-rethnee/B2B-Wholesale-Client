@@ -4,10 +4,11 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useParams } from 'react-router';
 import { Rating } from 'react-simple-star-rating';
-
+import { useNavigate } from 'react-router';
 const CategoryProducts = () => {
   const { categoryName } = useParams();
   const [products, setProducts] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     axios
@@ -85,9 +86,12 @@ const CategoryProducts = () => {
                         Minimum quantity to buy: {product.minimum_selling_quantity}
                       </p>
                     </div>
-                    <button className="text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-lg transition-colors">
-                      View Details
-                    </button>
+                    <button
+  onClick={() => navigate(`/products/${product._id}`)}
+  className="bg-blue-600 text-white px-4 py-2 rounded-md"
+>
+  View Details
+</button>
                   </div>
                 </div>
               </div>

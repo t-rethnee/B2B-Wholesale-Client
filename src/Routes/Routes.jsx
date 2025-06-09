@@ -12,6 +12,7 @@ import Myproduct from '../components/Myproduct/Myproduct';
 
 import CategoryProducts from '../pages/CategoryProducts'; // ✅ NEW COMPONENT for showing products by category
 import Productcategory from '../components/Productcategory/Productcategory';
+import ProductDetails from '../pages/ProductDetails';
 
 export const router = createBrowserRouter([
   {
@@ -48,6 +49,19 @@ export const router = createBrowserRouter([
         path: 'categories/:categoryName',
         element: <CategoryProducts />
       },
+       
+{
+  path: 'products/:id',
+  element: (
+    <PrivateRoute>
+      <ProductDetails></ProductDetails>
+    </PrivateRoute>
+  )
+}
+,
+
+
+
       {
         path: 'login',
         element: <Login />
