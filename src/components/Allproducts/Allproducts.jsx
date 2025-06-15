@@ -12,6 +12,7 @@ const Allproducts = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+     document.title = "All Products | GlobexTrade";
     setLoading(true);
     axios.get('http://localhost:3000/products')
       .then(response => setProducts(response.data))

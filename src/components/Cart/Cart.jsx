@@ -19,6 +19,7 @@ const Cart = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+     document.title = "Cart | GlobexTrade";
     if (user?.email) {
       setLoading(true);
       axios

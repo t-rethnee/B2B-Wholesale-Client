@@ -9,6 +9,7 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+     document.title = "Home | GlobexTrade";
     // Simulate loading for 2 seconds, or replace with actual data fetch
     const timer = setTimeout(() => setLoading(false), 2000);
 

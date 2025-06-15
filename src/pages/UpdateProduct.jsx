@@ -23,6 +23,7 @@ const UpdateProduct = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
+     document.title = "Update Product | GlobexTrade";
     fetch(`http://localhost:3000/products/${productId}`)
       .then(res => res.json())
       .then(data => {

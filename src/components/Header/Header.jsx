@@ -35,24 +35,12 @@ const Header = () => {
 
   const navLinks = (
     <>
-      <NavLink to="/" className={getLinkClass}>
-        <HiHome /> Home
-      </NavLink>
-      <NavLink to="/categories" className={getLinkClass}>
-        <FaTags /> Categories
-      </NavLink>
-      <NavLink to="/all-products" className={getLinkClass}>
-        <FaBoxes /> All Products
-      </NavLink>
-      <NavLink to="/add-product" className={getLinkClass}>
-        <HiPlusCircle /> Add Product
-      </NavLink>
-      <NavLink to="/my-products" className={getLinkClass}>
-        <HiViewGrid /> My Product
-      </NavLink>
-      <NavLink to="/cart" className={getLinkClass}>
-        <HiShoppingCart /> Cart
-      </NavLink>
+      <NavLink to="/" className={getLinkClass}><HiHome /> Home</NavLink>
+      <NavLink to="/categories" className={getLinkClass}><FaTags /> Categories</NavLink>
+      <NavLink to="/all-products" className={getLinkClass}><FaBoxes /> All Products</NavLink>
+      <NavLink to="/add-product" className={getLinkClass}><HiPlusCircle /> Add Product</NavLink>
+      <NavLink to="/my-products" className={getLinkClass}><HiViewGrid /> My Product</NavLink>
+      <NavLink to="/cart" className={getLinkClass}><HiShoppingCart /> Cart</NavLink>
     </>
   );
 
@@ -63,8 +51,8 @@ const Header = () => {
           <FaBoxes className="text-indigo-600" /> GlobexTrade
         </Link>
 
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex items-center gap-6 text-gray-700 font-medium">
+        {/* Desktop + Tablet Menu */}
+        <nav className="hidden sm:flex flex-wrap gap-x-6 items-center text-gray-700 font-medium">
           {navLinks}
           {!user ? (
             <>
@@ -104,7 +92,7 @@ const Header = () => {
         </nav>
 
         {/* Mobile Menu Button */}
-        <div className="md:hidden">
+        <div className="sm:hidden">
           <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle Menu">
             {menuOpen ? <HiX size={28} /> : <HiMenu size={28} />}
           </button>
@@ -113,7 +101,7 @@ const Header = () => {
 
       {/* Mobile Dropdown Menu */}
       {menuOpen && (
-        <div className="md:hidden mt-2 px-4 pb-4 text-gray-700 font-medium space-y-3 animate-fadeInDown">
+        <div className="sm:hidden mt-2 px-4 pb-4 text-gray-700 font-medium space-y-3 animate-fadeInDown">
           {navLinks}
           {!user ? (
             <>

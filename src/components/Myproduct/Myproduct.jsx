@@ -10,6 +10,7 @@ const MyProducts = () => {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
+     document.title = "My Product | GlobexTrade";
     if (!loading && user?.email) {
       axios
         .get(`http://localhost:3000/my-products?email=${user.email}`)

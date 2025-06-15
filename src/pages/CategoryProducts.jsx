@@ -11,6 +11,7 @@ const CategoryProducts = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+     document.title = "Category Products | GlobexTrade";
     axios
       .get(`http://localhost:3000/products-by-category/${encodeURIComponent(categoryName)}`)
       .then((res) => setProducts(res.data))

@@ -12,6 +12,9 @@ import 'react-toastify/dist/ReactToastify.css';
 import { Eye, EyeOff } from 'lucide-react';
 import { motion } from 'framer-motion'; // import framer motion
 import LoadingSpinner from '../components/LoadingSpinner';
+import { useEffect } from 'react';
+
+
 
 const Login = () => {
   const [error, setError] = useState('');
@@ -47,7 +50,9 @@ const Login = () => {
     } finally {
       setLoading(false); // stop spinner
     }
-  };
+  };useEffect(() => {
+  document.title = 'Login | GlobexTrade';
+}, []);
 
   const handleGoogleLogin = async () => {
     setLoading(true);

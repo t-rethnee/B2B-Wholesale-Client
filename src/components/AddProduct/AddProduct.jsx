@@ -19,6 +19,7 @@ const AddProduct = () => {
   } = useForm();
 
   useEffect(() => {
+     document.title = "Add Product | GlobexTrade";
     if (!loading && user?.email) {
       setValue('email', user.email);
     }

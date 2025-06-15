@@ -17,6 +17,7 @@ const ProductDetails = () => {
   const [buyQuantity, setBuyQuantity] = useState(1);
 
   useEffect(() => {
+     document.title = "Product Details | GlobexTrade";
     axios
       .get(`http://localhost:3000/products/${id}`)
       .then((res) => setProduct(res.data))

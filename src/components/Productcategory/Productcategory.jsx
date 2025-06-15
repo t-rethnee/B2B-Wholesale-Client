@@ -12,6 +12,7 @@ const Productcategory = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+     document.title = "Categories | GlobexTrade";
     if (categoriesRef.current.length === 0) {
       setLoading(true);
       axios
