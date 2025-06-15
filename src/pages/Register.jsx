@@ -5,11 +5,14 @@ import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { Link, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
+import { motion } from 'framer-motion';
+import LoadingSpinner from '../components/LoadingSpinner'; // ⬅️ make sure you have this
 
 const Register = () => {
   const [error, setError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false); // ✅ loading state
   const navigate = useNavigate();
 
   const handleRegister = async (e) => {
@@ -20,14 +23,14 @@ const Register = () => {
     const password = form.password.value;
     const photoURL = form.photoURL.value.trim();
 
-    // Clear previous errors
     setError('');
     setPasswordError('');
+    setLoading(true); // ✅ start loading
 
-    // Password validation
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
     if (!passwordRegex.test(password)) {
       setPasswordError('Password must have at least 1 uppercase, 1 lowercase letter and be 6+ characters.');
+      setLoading(false);
       return;
     }
 
@@ -35,7 +38,7 @@ const Register = () => {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(userCredential.user, {
         displayName: name,
-        photoURL: photoURL
+        photoURL
       });
 
       Swal.fire({
@@ -48,7 +51,6 @@ const Register = () => {
 
       navigate('/');
     } catch (err) {
-      console.error(err);
       setError(err.message);
       Swal.fire({
         icon: 'error',
@@ -56,13 +58,22 @@ const Register = () => {
         text: err.message,
         confirmButtonText: 'OK'
       });
+    } finally {
+      setLoading(false); // ✅ stop loading
     }
   };
 
+  if (loading) return <LoadingSpinner />;
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <div className="max-w-md w-full bg-white p-8 rounded shadow-md">
-        <h2 className="text-2xl font-bold mb-6 text-center text-indigo-700">Register to GlobexTrade</h2>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-indigo-100 to-blue-100 px-4">
+      <motion.div
+        className="max-w-md w-full bg-white p-8 rounded-xl shadow-xl"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <h2 className="text-3xl font-bold mb-6 text-center text-indigo-700">Register to GlobexTrade</h2>
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
@@ -121,12 +132,14 @@ const Register = () => {
 
           {error && <p className="text-red-500 text-sm">{error}</p>}
 
-          <button
+          <motion.button
             type="submit"
+            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
             className="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700 transition"
           >
             Register
-          </button>
+          </motion.button>
         </form>
 
         <p className="text-sm mt-4 text-center text-gray-600">
@@ -135,7 +148,7 @@ const Register = () => {
             Login here
           </Link>
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 };

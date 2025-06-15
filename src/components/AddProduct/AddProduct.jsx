@@ -3,6 +3,9 @@ import { useForm } from 'react-hook-form';
 import { AuthContext } from '../../provider/AuthProvider';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import {
+  Mail, Image, ShoppingBag, Layers, BadgeDollarSign, Star, Type, List, AlignLeft
+} from 'lucide-react';
 
 const AddProduct = () => {
   const { user, loading } = useContext(AuthContext);
@@ -32,7 +35,6 @@ const AddProduct = () => {
           confirmButtonText: 'OK',
         });
         reset();
-        // reset email field after form reset
         setValue('email', user.email);
       }
     } catch (err) {
@@ -61,12 +63,12 @@ const AddProduct = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto p-6 mt-10 bg-white shadow-md rounded-md">
-      <h2 className="text-2xl font-bold mb-6 text-center text-blue-600">Add New Product</h2>
+    <div className="max-w-5xl mx-auto p-6 mt-10 bg-gradient-to-tr from-blue-100 via-purple-100 to-pink-100 rounded-2xl shadow-xl">
+      <h2 className="text-3xl font-bold mb-6 text-center text-indigo-700"> Add a New Product</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {/* Email */}
         <div>
-          <label className="block font-semibold mb-1">Your Email</label>
+          <label className="flex items-center font-semibold mb-1 gap-2"><Mail size={18} /> Your Email</label>
           <input
             type="email"
             {...register('email', { required: true })}
@@ -75,9 +77,9 @@ const AddProduct = () => {
           />
         </div>
 
-        {/* Image URL */}
+        {/* Image */}
         <div>
-          <label className="block font-semibold mb-1">Product Image (URL)</label>
+          <label className="flex items-center font-semibold mb-1 gap-2"><Image size={18} /> Product Image URL</label>
           <input
             type="url"
             placeholder="Enter image URL"
@@ -87,9 +89,9 @@ const AddProduct = () => {
           {errors.image && <p className="text-red-500 text-sm">{errors.image.message}</p>}
         </div>
 
-        {/* Product Name */}
+        {/* Name */}
         <div>
-          <label className="block font-semibold mb-1">Product Name</label>
+          <label className="flex items-center font-semibold mb-1 gap-2"><ShoppingBag size={18} /> Product Name</label>
           <input
             type="text"
             {...register('name', { required: 'Product name is required' })}
@@ -101,7 +103,7 @@ const AddProduct = () => {
         {/* Quantity */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block font-semibold mb-1">Main Quantity</label>
+            <label className="flex items-center font-semibold mb-1 gap-2"><Layers size={18} /> Main Quantity</label>
             <input
               type="number"
               {...register('main_quantity', { required: true, min: 1 })}
@@ -109,7 +111,7 @@ const AddProduct = () => {
             />
           </div>
           <div>
-            <label className="block font-semibold mb-1">Minimum Selling Quantity</label>
+            <label className="flex items-center font-semibold mb-1 gap-2"><Layers size={18} /> Min. Selling Quantity</label>
             <input
               type="number"
               {...register('minimum_selling_quantity', { required: true, min: 1 })}
@@ -120,7 +122,7 @@ const AddProduct = () => {
 
         {/* Brand */}
         <div>
-          <label className="block font-semibold mb-1">Brand Name</label>
+          <label className="flex items-center font-semibold mb-1 gap-2"><Type size={18} /> Brand Name</label>
           <input
             type="text"
             {...register('brand', { required: 'Brand name is required' })}
@@ -131,7 +133,7 @@ const AddProduct = () => {
 
         {/* Category */}
         <div>
-          <label className="block font-semibold mb-1">Category</label>
+          <label className="flex items-center font-semibold mb-1 gap-2"><List size={18} /> Category</label>
           <select
             {...register('category', { required: 'Category is required' })}
             className="w-full p-2 border rounded"
@@ -146,9 +148,9 @@ const AddProduct = () => {
           {errors.category && <p className="text-red-500 text-sm">{errors.category.message}</p>}
         </div>
 
-        {/* Short Description */}
+        {/* Description */}
         <div>
-          <label className="block font-semibold mb-1">Short Description</label>
+          <label className="flex items-center font-semibold mb-1 gap-2"><AlignLeft size={18} /> Short Description</label>
           <textarea
             {...register('short_description', { required: 'Description is required' })}
             rows="3"
@@ -162,7 +164,7 @@ const AddProduct = () => {
         {/* Price & Rating */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block font-semibold mb-1">Price $ (per unit)</label>
+            <label className="flex items-center font-semibold mb-1 gap-2"><BadgeDollarSign size={18} /> Price (per unit)</label>
             <input
               type="number"
               step="0.01"
@@ -172,7 +174,7 @@ const AddProduct = () => {
           </div>
 
           <div>
-            <label className="block font-semibold mb-1">Rating (1–5)</label>
+            <label className="flex items-center font-semibold mb-1 gap-2"><Star size={18} /> Rating (1–5)</label>
             <input
               type="number"
               {...register('rating', { required: true, min: 1, max: 5 })}
@@ -181,21 +183,21 @@ const AddProduct = () => {
           </div>
         </div>
 
-        {/* Submit Button */}
+        {/* Submit */}
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition"
+          className="w-full bg-indigo-600 text-white py-3 rounded-lg text-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-md"
         >
-          Add Product
+          ➕ Add Product
         </button>
       </form>
 
-      <div className="mt-10 p-5 bg-gray-100 rounded">
-        <h3 className="text-xl font-semibold mb-2 text-gray-800">Product Content</h3>
+      <div className="mt-10 p-5 bg-white/60 rounded-xl border">
+        <h3 className="text-xl font-semibold mb-2 text-gray-800">🌐 Product Visibility</h3>
         <p className="text-gray-700 leading-relaxed">
-          Your product will appear on GlobexTrade’s global wholesale marketplace, giving exposure to
-          verified retailers, resellers, and business buyers. Provide detailed, honest, and optimized
-          descriptions to attract high-volume bulk buyers across 120+ countries.
+          Your product will appear on <strong>GlobexTrade</strong>’s global wholesale marketplace,
+          giving exposure to verified retailers and business buyers. Write detailed and optimized
+          descriptions to attract high-volume bulk buyers in 120+ countries.
         </p>
       </div>
     </div>

@@ -13,6 +13,9 @@ import Myproduct from '../components/Myproduct/Myproduct';
 import CategoryProducts from '../pages/CategoryProducts'; // ✅ NEW COMPONENT for showing products by category
 import Productcategory from '../components/Productcategory/Productcategory';
 import ProductDetails from '../pages/ProductDetails';
+import Allproducts from '../components/Allproducts/Allproducts';
+import UpdateProduct from '../pages/UpdateProduct';
+import Cart from '../components/Cart/Cart';
 
 export const router = createBrowserRouter([
   {
@@ -55,6 +58,33 @@ export const router = createBrowserRouter([
   element: (
     <PrivateRoute>
       <ProductDetails></ProductDetails>
+    </PrivateRoute>
+  )
+}
+,
+{
+  path: '/all-products',
+  element: (
+    <PrivateRoute>
+     <Allproducts></Allproducts>
+    </PrivateRoute>
+  )
+}
+,
+{
+  path: '/update-product/:productId',
+  element: (
+    <PrivateRoute>
+     <UpdateProduct></UpdateProduct>
+    </PrivateRoute>
+  )
+}
+,
+{
+  path: '/cart',
+  element: (
+    <PrivateRoute>
+     <Cart></Cart>
     </PrivateRoute>
   )
 }

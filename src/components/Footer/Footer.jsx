@@ -44,13 +44,13 @@ const Footer = () => {
         <div>
           <h3 className="text-lg font-semibold mb-3 text-white">Follow Us</h3>
           <div className="flex gap-4">
-            <a href="#" aria-label="Facebook" className="hover:text-blue-500 transition">
+            <a href="https://www.facebook.com/" aria-label="Facebook" className="hover:text-blue-500 transition">
               <Facebook size={20} />
             </a>
-            <a href="#" aria-label="Twitter" className="hover:text-sky-400 transition">
+            <a href="https://x.com/" aria-label="Twitter" className="hover:text-sky-400 transition">
               <Twitter size={20} />
             </a>
-            <a href="#" aria-label="LinkedIn" className="hover:text-blue-300 transition">
+            <a href="https://www.linkedin.com/" aria-label="LinkedIn" className="hover:text-blue-300 transition">
               <Linkedin size={20} />
             </a>
           </div>

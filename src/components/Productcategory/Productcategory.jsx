@@ -3,29 +3,38 @@ import axios from 'axios';
 import { FaTags } from 'react-icons/fa';
 import { IoIosArrowForward } from 'react-icons/io';
 import { useNavigate } from 'react-router';
+import LoadingSpinner from '../LoadingSpinner'; // import spinner
 
 const Productcategory = () => {
   const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true); // loading state
   const categoriesRef = useRef([]); // store data to persist
   const navigate = useNavigate();
 
   useEffect(() => {
     if (categoriesRef.current.length === 0) {
+      setLoading(true);
       axios
         .get('http://localhost:3000/categories')
         .then((res) => {
           setCategories(res.data);
           categoriesRef.current = res.data; // save to ref
         })
-        .catch((err) => console.error('Failed to fetch categories:', err));
+        .catch((err) => console.error('Failed to fetch categories:', err))
+        .finally(() => setLoading(false)); // stop loading
     } else {
       setCategories(categoriesRef.current); // reuse saved data
+      setLoading(false);
     }
   }, []);
 
   const handleCategoryClick = (category) => {
     navigate(`/categories/${encodeURIComponent(category)}`);
   };
+
+  if (loading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">

@@ -1,0 +1,51 @@
+/* src/components/spinner.css */
+.spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.spinner-cube {
+  display: inline-block;
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+.spinner-cube div {
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  background: #6366f1;
+  animation: cubeSpin 1.2s linear infinite;
+}
+.spinner-cube div:nth-child(1) {
+  top: 0;
+  left: 0;
+}
+.spinner-cube div:nth-child(2) {
+  top: 0;
+  right: 0;
+  animation-delay: -0.4s;
+}
+.spinner-cube div:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  animation-delay: -0.8s;
+}
+.spinner-cube div:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  animation-delay: -1.2s;
+}
+
+@keyframes cubeSpin {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.3;
+  }
+}

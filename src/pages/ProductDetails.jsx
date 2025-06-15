@@ -31,22 +31,25 @@ const ProductDetails = () => {
 
   axios
     .post(`http://localhost:3000/purchase/${product._id}`, {
-      quantityToBuy: buyQuantity
+      quantityToBuy: buyQuantity,
+      buyerEmail: user.email,
+      buyerName: user.displayName
     })
     .then(() => {
       Swal.fire('Success', 'Purchase successful!', 'success');
       setModalIsOpen(false);
 
-      // ✅ Update local state to reflect reduced quantity
+      // Update local state
       setProduct(prev => ({
         ...prev,
         main_quantity: String(parseInt(prev.main_quantity) - buyQuantity)
       }));
 
-      setBuyQuantity(1); // Reset quantity input
+      setBuyQuantity(1);
     })
     .catch(() => Swal.fire('Error', 'Something went wrong', 'error'));
 };
+
 
 
   if (!product) return <div className="text-center text-lg font-semibold py-20">Loading...</div>;
