@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
 
         {/* Brand Info */}
-        
+
         <div>
           <h2 className="text-xl font-bold text-white mb-3">GlobexTrade</h2>
           <p className="text-sm text-gray-400">
@@ -17,6 +17,7 @@ const Footer = () => {
         </div>
 
         {/* Contact Details */}
+        
         <div>
           <h3 className="text-lg font-semibold mb-3 text-white">Contact</h3>
           <ul className="text-sm space-y-2">

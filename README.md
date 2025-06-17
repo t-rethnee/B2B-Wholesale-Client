@@ -4,7 +4,7 @@ Welcome to the **B2B Wholesale Platform** — a powerful web application that br
 
 ## 🌐 Live Site
 
-🔗 [View the Live App](https://your-live-url.com)
+🔗 [View the Live App](https://b2b-wholesale-65c8e.web.app/)
 
 > Replace the above URL with your actual deployed URL.
 
