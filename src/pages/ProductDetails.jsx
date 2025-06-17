@@ -27,7 +27,7 @@ const ProductDetails = () => {
       .catch((err) => console.error(err));
   }, [id]);
 
-// 👇 Set default buy quantity to the available quantity when product is loaded
+//  Set default buy quantity to the available quantity when product is loaded
 useEffect(() => {
   if (product) {
     setBuyQuantity(parseInt(product.main_quantity)); // Set default quantity to available quantity
