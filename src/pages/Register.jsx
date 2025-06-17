@@ -12,7 +12,7 @@ const Register = () => {
   const [error, setError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false); // ✅ loading state
+  const [loading, setLoading] = useState(false); //  loading state
   const navigate = useNavigate();
 
   const handleRegister = async (e) => {
