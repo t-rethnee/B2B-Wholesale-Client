@@ -22,7 +22,7 @@ const Productcategory = () => {
           categoriesRef.current = res.data; // save to ref
         })
         .catch((err) => console.error('Failed to fetch categories:', err))
-        .finally(() => setLoading(false)); // stop loading
+        .finally(() => setLoading(false)); 
     } else {
       setCategories(categoriesRef.current); // reuse saved data
       setLoading(false);
