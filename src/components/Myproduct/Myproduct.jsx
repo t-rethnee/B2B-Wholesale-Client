@@ -1,25 +1,27 @@
 import React, { useContext, useEffect, useState } from 'react';
-import axios from 'axios';
 import { AuthContext } from '../../provider/AuthProvider';
 import { FiPackage, FiStar, FiDollarSign, FiUser, FiGrid, FiAward, FiInfo } from 'react-icons/fi';
 import { BsBoxSeam, BsCartPlus } from 'react-icons/bs';
-import LoadingSpinner from '../LoadingSpinner'; // <-- import spinner
+import LoadingSpinner from '../LoadingSpinner'; // Spinner component
+import axiosSecure from '../../api/axiosSecure'; //  Import secure axios instance
 
 const MyProducts = () => {
   const { user, loading } = useContext(AuthContext);
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-     document.title = "My Product | GlobexTrade";
+    document.title = 'My Product | GlobexTrade';
+
     if (!loading && user?.email) {
-      axios
-        .get(`http://localhost:3000/my-products?email=${user.email}`)
+      //  Use secure axios instance with token auto-attached
+      axiosSecure
+        .get(`/my-products?email=${user.email}`)
         .then((res) => setProducts(res.data))
         .catch((err) => console.error('Failed to fetch my products:', err));
     }
   }, [user, loading]);
 
-  if (loading) return <LoadingSpinner />;  // <-- use spinner here
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -39,7 +41,6 @@ const MyProducts = () => {
               key={product._id}
               className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col"
             >
-              {/* Product Image */}
               <div className="relative pt-[70%] overflow-hidden">
                 <img
                   src={product.image || 'https://via.placeholder.com/400x300?text=No+Image'}
@@ -48,9 +49,7 @@ const MyProducts = () => {
                 />
               </div>
 
-              {/* Product Details */}
               <div className="p-6 flex-1 flex flex-col">
-                {/* Name and Category */}
                 <div className="mb-3">
                   <h3 className="text-xl font-bold text-gray-900 line-clamp-2">{product.name}</h3>
                   <div className="flex items-center mt-1 text-sm text-blue-600">
@@ -59,13 +58,11 @@ const MyProducts = () => {
                   </div>
                 </div>
 
-                {/* Short Description */}
                 <p className="text-gray-600 mb-4 line-clamp-3 flex items-start">
                   <FiInfo className="mr-2 mt-1 flex-shrink-0 text-gray-400" size={14} />
                   <span>{product.short_description}</span>
                 </p>
 
-                {/* Meta Information */}
                 <div className="grid grid-cols-2 gap-3 text-sm text-gray-600 mb-4">
                   <div className="flex items-center">
                     <FiAward className="mr-2 text-gray-400" size={14} />
@@ -77,7 +74,7 @@ const MyProducts = () => {
                   </div>
                   <div className="flex items-center">
                     <BsCartPlus className="mr-2 text-gray-400" size={14} />
-                    <span>Min: {product.minimum_selling_quantity}  (To Buy)</span>
+                    <span>Min: {product.minimum_selling_quantity} (To Buy)</span>
                   </div>
                   <div className="flex items-center">
                     <FiUser className="mr-2 text-gray-400" size={14} />
@@ -85,7 +82,6 @@ const MyProducts = () => {
                   </div>
                 </div>
 
-                {/* Price and Rating */}
                 <div className="mt-auto pt-4 flex justify-between items-center border-t border-gray-100">
                   <div className="flex items-center">
                     <FiDollarSign className="text-green-600" size={18} />

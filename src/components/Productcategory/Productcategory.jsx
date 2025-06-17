@@ -12,11 +12,11 @@ const Productcategory = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-     document.title = "Categories | GlobexTrade";
+    // document.title = "Categories | GlobexTrade";
     if (categoriesRef.current.length === 0) {
       setLoading(true);
       axios
-        .get('http://localhost:3000/categories')
+        .get('https://b2b-wholesale-server.vercel.app/categories')
         .then((res) => {
           setCategories(res.data);
           categoriesRef.current = res.data; // save to ref

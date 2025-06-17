@@ -6,6 +6,9 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../provider/AuthProvider';
 import Modal from 'react-modal';
+import LoadingSpinner from '../components/LoadingSpinner';
+
+
 
 Modal.setAppElement('#root'); // Required for accessibility
 
@@ -19,10 +22,17 @@ const ProductDetails = () => {
   useEffect(() => {
      document.title = "Product Details | GlobexTrade";
     axios
-      .get(`http://localhost:3000/products/${id}`)
+      .get(`https://b2b-wholesale-server.vercel.app/products/${id}`)
       .then((res) => setProduct(res.data))
       .catch((err) => console.error(err));
   }, [id]);
+
+// 👇 Set default buy quantity to the available quantity when product is loaded
+useEffect(() => {
+  if (product) {
+    setBuyQuantity(parseInt(product.main_quantity)); // Set default quantity to available quantity
+  }
+}, [product]);
 
  const handleBuy = () => {
   if (buyQuantity < parseInt(product.minimum_selling_quantity)) {
@@ -31,7 +41,7 @@ const ProductDetails = () => {
   }
 
   axios
-    .post(`http://localhost:3000/purchase/${product._id}`, {
+    .post(`https://b2b-wholesale-server.vercel.app/purchase/${product._id}`, {
       quantityToBuy: buyQuantity,
       buyerEmail: user.email,
       buyerName: user.displayName
@@ -53,7 +63,13 @@ const ProductDetails = () => {
 
 
 
-  if (!product) return <div className="text-center text-lg font-semibold py-20">Loading...</div>;
+  if (!product) {
+  return (
+    <div className="min-h-screen flex justify-center items-center bg-gray-50">
+      <LoadingSpinner />
+    </div>
+  );
+}
 
   return (
     <div className="max-w-4xl mx-auto p-6 mt-6 bg-white rounded-2xl shadow-lg">
@@ -169,23 +185,39 @@ const ProductDetails = () => {
       </label>
       <button
         type="button"
-        onClick={() => setBuyQuantity((prev) => Math.max(1, prev - 1))}
+        onClick={() =>
+  setBuyQuantity((prev) =>
+    Math.max(product.minimum_selling_quantity, prev - 1)
+  )
+}
         className="w-10 h-10 bg-red-500 text-white rounded-full text-3xl font-bold flex items-center justify-center"
         aria-label="Decrease quantity"
       >
         −
       </button>
+
       <input
-        id="quantity"
-        type="number"
-        min="1"
-        value={buyQuantity}
-        onChange={(e) => setBuyQuantity(Math.max(1, Number(e.target.value)))}
-        className="w-16 text-center rounded-lg border border-gray-300 px-3 py-2 text-lg"
-      />
+  id="quantity"
+  type="number"
+  min={product.minimum_selling_quantity}
+  max={product.main_quantity}
+  value={buyQuantity}
+  onChange={(e) => {
+    const value = Number(e.target.value);
+    if (value >= product.minimum_selling_quantity && value <= product.main_quantity) {
+      setBuyQuantity(value);
+    }
+  }}
+  className="w-19 text-center rounded-lg border border-gray-300 px-3 py-2 text-lg"
+/>
+
       <button
         type="button"
-        onClick={() => setBuyQuantity((prev) => prev + 1)}
+       onClick={() =>
+  setBuyQuantity((prev) =>
+    Math.min(product.main_quantity, prev + 1)
+  )
+}
         className="w-10 h-10 bg-green-500 text-white rounded-full text-3xl font-bold flex items-center justify-center"
         aria-label="Increase quantity"
       >

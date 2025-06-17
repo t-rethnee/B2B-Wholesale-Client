@@ -1,8 +1,8 @@
 import React, { useEffect, useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import { AuthContext } from '../../provider/AuthProvider';
-import axios from 'axios';
 import Swal from 'sweetalert2';
+import axiosSecure from '../../api/axiosSecure';
 import {
   Mail, Image, ShoppingBag, Layers, BadgeDollarSign, Star, Type, List, AlignLeft
 } from 'lucide-react';
@@ -19,7 +19,7 @@ const AddProduct = () => {
   } = useForm();
 
   useEffect(() => {
-     document.title = "Add Product | GlobexTrade";
+    document.title = "Add Product | GlobexTrade";
     if (!loading && user?.email) {
       setValue('email', user.email);
     }
@@ -27,7 +27,7 @@ const AddProduct = () => {
 
   const onSubmit = async (data) => {
     try {
-      const res = await axios.post('http://localhost:3000/products', data);
+      const res = await axiosSecure.post('/products', data);
       if (res.data.insertedId) {
         Swal.fire({
           title: 'Success!',

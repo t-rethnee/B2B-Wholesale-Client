@@ -7,7 +7,7 @@ const CountUp = ({ end, duration, suffix = '' }) => {
   
   React.useEffect(() => {
     let start = 0;
-    const increment = end / (duration * 60); // 60fps
+    const increment = end / (duration * 60); 
     const timer = setInterval(() => {
       start += increment;
       if (start >= end) {

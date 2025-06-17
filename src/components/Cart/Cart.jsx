@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import axiosSecure from '../../api/axiosSecure'; //  secure axios instance
 import Swal from 'sweetalert2';
 import useAuth from '../../hooks/useAuth';
 import { motion } from 'framer-motion';
@@ -12,6 +12,7 @@ import {
   FiCalendar,
 } from 'react-icons/fi';
 import LoadingSpinner from '../LoadingSpinner';
+import { getAuth } from 'firebase/auth'; //  import for token
 
 const Cart = () => {
   const { user } = useAuth();
@@ -19,15 +20,38 @@ const Cart = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-     document.title = "Cart | GlobexTrade";
-    if (user?.email) {
-      setLoading(true);
-      axios
-        .get(`http://localhost:3000/cart?email=${user.email}`)
-        .then((res) => setCartItems(res.data))
-        .catch((err) => console.error('Error loading cart:', err))
-        .finally(() => setLoading(false));
-    }
+    document.title = "Cart | GlobexTrade";
+
+    const fetchCart = async () => {
+      if (user?.email) {
+        setLoading(true);
+        try {
+          const auth = getAuth();
+          const token = await auth.currentUser.getIdToken();
+
+          const res = await axiosSecure.get(`/cart?email=${user.email}`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          setCartItems(res.data);
+        } catch (err) {
+          console.error('Error loading cart:', err);
+          Swal.fire({
+            title: 'Unauthorized!',
+            text: 'You are not authorized to view this cart.',
+            icon: 'error',
+            background: '#1A202C',
+            color: '#FFFFFF',
+          });
+        } finally {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchCart();
   }, [user?.email]);
 
   const handleRemove = (id) => {
@@ -43,8 +67,8 @@ const Cart = () => {
       color: '#FFFFFF',
     }).then((result) => {
       if (result.isConfirmed) {
-        axios
-          .delete(`http://localhost:3000/cart/${id}`)
+        axiosSecure
+          .delete(`/cart/${id}`)
           .then(() => {
             setCartItems((prev) => prev.filter((item) => item._id !== id));
             Swal.fire({

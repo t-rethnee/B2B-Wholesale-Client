@@ -16,6 +16,7 @@ import ProductDetails from '../pages/ProductDetails';
 import Allproducts from '../components/Allproducts/Allproducts';
 import UpdateProduct from '../pages/UpdateProduct';
 import Cart from '../components/Cart/Cart';
+import Categories from '../pages/Categories';
 
 export const router = createBrowserRouter([
   {
@@ -46,7 +47,8 @@ export const router = createBrowserRouter([
       },
       {
         path: 'categories',
-        element: <Productcategory></Productcategory>
+        element: <Categories></Categories>
+        //<Productcategory></Productcategory>
       },
       {
         path: 'categories/:categoryName',

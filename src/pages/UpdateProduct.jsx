@@ -24,7 +24,7 @@ const UpdateProduct = () => {
 
   useEffect(() => {
      document.title = "Update Product | GlobexTrade";
-    fetch(`http://localhost:3000/products/${productId}`)
+    fetch(`https://b2b-wholesale-server.vercel.app/products/${productId}`)
       .then(res => res.json())
       .then(data => {
         setFormData({
@@ -62,7 +62,7 @@ const UpdateProduct = () => {
   const handleSubmit = e => {
   e.preventDefault();
 
-  fetch(`http://localhost:3000/products/${productId}`, {
+  fetch(`https://b2b-wholesale-server.vercel.app/products/${productId}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(formData)
