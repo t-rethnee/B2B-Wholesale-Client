@@ -25,7 +25,7 @@ const Register = () => {
 
     setError('');
     setPasswordError('');
-    setLoading(true); //  start loading
+    setLoading(true); 
 
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
     if (!passwordRegex.test(password)) {
