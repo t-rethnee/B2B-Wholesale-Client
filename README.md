@@ -86,7 +86,7 @@ Whether you're a small business or a growing enterprise, this platform provides 
 
 ---
 🚀 Future Enhancements
-🔎 Product search and category filters
+🔎 Product category filters
 
 📊 Admin analytics dashboard
 
