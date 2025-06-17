@@ -8,6 +8,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
 
         {/* Brand Info */}
+        
         <div>
           <h2 className="text-xl font-bold text-white mb-3">GlobexTrade</h2>
           <p className="text-sm text-gray-400">
@@ -56,7 +57,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      
+
 
       <div className="text-center text-sm text-gray-500 mt-10 border-t border-gray-700 pt-4">
         &copy; {new Date().getFullYear()} GlobexTrade. All rights reserved.
