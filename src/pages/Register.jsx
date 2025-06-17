@@ -59,7 +59,7 @@ const Register = () => {
         confirmButtonText: 'OK'
       });
     } finally {
-      setLoading(false); // ✅ stop loading
+      setLoading(false); //  stop loading
     }
   };
   useEffect(() => {
