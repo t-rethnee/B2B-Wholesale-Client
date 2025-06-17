@@ -6,7 +6,7 @@ import { Link, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { motion } from 'framer-motion';
-import LoadingSpinner from '../components/LoadingSpinner'; // ⬅️ make sure you have this
+import LoadingSpinner from '../components/LoadingSpinner'; //  make sure you have this
 import { useEffect } from 'react';
 const Register = () => {
   const [error, setError] = useState('');
