@@ -17,7 +17,7 @@ const Footer = () => {
         </div>
 
         {/* Contact Details */}
-        
+
         <div>
           <h3 className="text-lg font-semibold mb-3 text-white">Contact</h3>
           <ul className="text-sm space-y-2">
@@ -43,6 +43,7 @@ const Footer = () => {
         </div>
 
         {/* Social Media */}
+        
         <div>
           <h3 className="text-lg font-semibold mb-3 text-white">Follow Us</h3>
           <div className="flex gap-4">

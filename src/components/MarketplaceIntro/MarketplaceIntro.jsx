@@ -96,6 +96,7 @@ const MarketplaceIntro = () => {
               </div>
 
               {/* Hover Effect Lines */}
+              
               <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent transition-all duration-500 group-hover:w-full"></div>
             </div>
           ))}
